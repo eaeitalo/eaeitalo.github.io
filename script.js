@@ -6,13 +6,27 @@
   const progressBar = document.getElementById("scroll-progress-bar");
   const year = document.getElementById("current-year");
   const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Dark is the default. Light mode is only enabled after an explicit user choice.
+  try {
+    if (localStorage.getItem("portfolio-theme") === "light") body.classList.add("light-theme");
+  } catch (_) {}
+
+  const syncThemeLabel = () => {
+    const isLight = body.classList.contains("light-theme");
+    themeToggle?.setAttribute("aria-label", isLight ? "Ativar tema escuro" : "Ativar tema claro");
+  };
+  syncThemeLabel();
 
   if (year) year.textContent = new Date().getFullYear();
 
   themeToggle?.addEventListener("click", () => {
     body.classList.toggle("light-theme");
-    const isLight = body.classList.contains("light-theme");
-    themeToggle.setAttribute("aria-label", isLight ? "Ativar tema escuro" : "Ativar tema claro");
+    try {
+      localStorage.setItem("portfolio-theme", body.classList.contains("light-theme") ? "light" : "dark");
+    } catch (_) {}
+    syncThemeLabel();
   });
 
   menuToggle?.addEventListener("click", () => {
@@ -44,39 +58,49 @@
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         navLinks.forEach(link => {
-          const active = link.getAttribute("href") === "#" + entry.target.id;
-          link.classList.toggle("active", active);
+          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
         });
       });
     }, { rootMargin: "-38% 0px -50% 0px", threshold: 0 });
     sections.forEach(section => sectionObserver.observe(section));
   }
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (window.gsap && window.ScrollTrigger && !reducedMotion) {
+  if (!reducedMotion && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
+
     const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-    intro.from(".hero-eyebrow", { y: 14, opacity: 0, duration: .55 })
-      .from(".hero h1", { y: 28, opacity: 0, duration: .82 }, "-=.2")
-      .from(".hero-description", { y: 18, opacity: 0, duration: .65 }, "-=.4")
-      .from(".hero-actions .button", { y: 12, opacity: 0, stagger: .1, duration: .5 }, "-=.32")
-      .from(".portrait-frame", { y: 24, opacity: 0, duration: .9 }, "-=.72")
-      .from(".hero-footnote", { opacity: 0, duration: .45 }, "-=.35");
+    intro.from(".hero-eyebrow", { y: 12, opacity: 0, duration: .55 })
+      .from(".hero h1", { y: 24, opacity: 0, duration: .82 }, "-=.22")
+      .from(".hero-description", { y: 16, opacity: 0, duration: .68 }, "-=.42")
+      .from(".hero-actions .button", { y: 10, opacity: 0, stagger: .09, duration: .5 }, "-=.34")
+      .from(".portrait-frame", { y: 18, opacity: 0, duration: .85 }, "-=.72")
+      .from(".hero-footnote", { opacity: 0, duration: .45 }, "-=.38");
 
     gsap.utils.toArray("[data-reveal]").forEach(element => {
       gsap.from(element, {
-        y: 26,
+        y: 22,
         opacity: 0,
-        duration: .72,
+        duration: .82,
         ease: "power2.out",
-        scrollTrigger: { trigger: element, start: "top 87%", once: true }
+        scrollTrigger: { trigger: element, start: "top 88%", once: true }
+      });
+    });
+
+    gsap.utils.toArray(".project-card").forEach((card, index) => {
+      gsap.from(card, {
+        y: 18,
+        opacity: 0,
+        duration: .7,
+        delay: (index % 2) * .07,
+        ease: "power2.out",
+        scrollTrigger: { trigger: card, start: "top 90%", once: true }
       });
     });
 
     gsap.to(".portrait-frame", {
-      y: -10,
+      y: -8,
       ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .8 }
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .9 }
     });
   }
 })();

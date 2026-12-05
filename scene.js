@@ -12,17 +12,17 @@ if (canvas && host && !reducedMotion) {
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setClearColor(0x0b111b, 0);
+    renderer.setClearColor(0x050608, 0);
 
     const structure = new THREE.Group();
     scene.add(structure);
 
     const coreGeometry = new THREE.IcosahedronGeometry(1.25, 1);
     const coreMaterial = new THREE.MeshBasicMaterial({
-      color: 0x377dbb,
+      color: 0x244b70,
       wireframe: true,
       transparent: true,
-      opacity: 0.46
+      opacity: 0.28
     });
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
     structure.add(core);
@@ -40,10 +40,10 @@ if (canvas && host && !reducedMotion) {
 
     const nodeGeometry = new THREE.BufferGeometry().setFromPoints(points);
     const nodeMaterial = new THREE.PointsMaterial({
-      color: 0x9bcaff,
+      color: 0x8dbef2,
       size: 0.055,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.66,
       sizeAttenuation: true
     });
     structure.add(new THREE.Points(nodeGeometry, nodeMaterial));
@@ -58,11 +58,11 @@ if (canvas && host && !reducedMotion) {
     });
     const lineGeometry = new THREE.BufferGeometry();
     lineGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
-    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x5e91c3, transparent: true, opacity: 0.22 });
+    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x315779, transparent: true, opacity: 0.13 });
     structure.add(new THREE.LineSegments(lineGeometry, lineMaterial));
 
     const anchorGeometry = new THREE.SphereGeometry(0.075, 12, 12);
-    const anchorMaterial = new THREE.MeshBasicMaterial({ color: 0x78b7ff });
+    const anchorMaterial = new THREE.MeshBasicMaterial({ color: 0x8dbef2 });
     const anchor = new THREE.Mesh(anchorGeometry, anchorMaterial);
     anchor.position.set(0, 0, 0);
     structure.add(anchor);
@@ -96,7 +96,7 @@ if (canvas && host && !reducedMotion) {
       target.x += (pointer.y - target.x) * 0.035;
       target.y += (pointer.x - target.y) * 0.035;
       structure.rotation.x += (target.x - structure.rotation.x) * 0.025;
-      structure.rotation.y += delta * 0.12 + (target.y - (structure.rotation.y % (Math.PI * 2))) * 0.006;
+      structure.rotation.y += delta * 0.075 + (target.y - (structure.rotation.y % (Math.PI * 2))) * 0.006;
       core.rotation.z -= delta * 0.025;
       renderer.render(scene, camera);
     };
