@@ -1,193 +1,82 @@
-/* DARK MODE */
+(() => {
+  const body = document.body;
+  const themeToggle = document.getElementById("theme-toggle");
+  const menuToggle = document.getElementById("menu-toggle");
+  const mainNav = document.getElementById("main-nav");
+  const progressBar = document.getElementById("scroll-progress-bar");
+  const year = document.getElementById("current-year");
+  const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
 
-function toggleTheme(){
-  document.body.classList.toggle("dark");
-}
+  if (year) year.textContent = new Date().getFullYear();
 
-/* PROJETOS */
-
-const projects = [
-  {
-    name:"ATM Simulator",
-    desc:"Complete banking system implementation",
-    link:"https://github.com/eaeitalo/ATM-Simulator"
-  },
-  {
-    name:"Social Media API",
-    desc:"RESTful API for social media platforms",
-    link:"https://github.com/eaeitalo/social-media-api"
-  },
-  {
-    name:"Appointment Scheduler",
-    desc:"Complete appointment scheduling API",
-    link:"https://github.com/eaeitalo/agendador-horarios"
-  },
-  {
-    name:"OrderFlow",
-    desc:"Order management system with Spring Boot, AWS and clean architecture",
-    link:"https://github.com/eaeitalo/OrderFlow"
-  }
-];
-
-const container = document.getElementById("projects");
-
-projects.forEach(p=>{
-  const div=document.createElement("div");
-  div.className="project";
-
-  div.innerHTML=`
-    <h3>${p.name}</h3>
-    <p>${p.desc}</p>
-  `;
-
-  div.onclick=()=>window.open(p.link,"_blank");
-
-  container.appendChild(div);
-});
-
-/* SCROLL ANIMATION */
-
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("show");
-    }
+  themeToggle?.addEventListener("click", () => {
+    body.classList.toggle("light-theme");
+    const isLight = body.classList.contains("light-theme");
+    themeToggle.setAttribute("aria-label", isLight ? "Ativar tema escuro" : "Ativar tema claro");
   });
-});
 
-document.querySelectorAll(".fade-in")
-.forEach(el=>observer.observe(el));
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+    mainNav?.classList.toggle("open", !isOpen);
+  });
 
-/* ============================= */
-/* PARTICLES + SNAKE CYBER 🔥 */
-/* ============================= */
-
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-
-const snakeCanvas = document.getElementById("snake");
-const sctx = snakeCanvas.getContext("2d");
-
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-snakeCanvas.width = window.innerWidth;
-snakeCanvas.height = 200;
-
-/* PARTICLES */
-
-let particlesArray = [];
-
-class Particle{
-  constructor(){
-    this.x = Math.random()*canvas.width;
-    this.y = Math.random()*canvas.height;
-    this.size = Math.random()*2 + 1;
-  }
-
-  update(){
-    this.x += (Math.random()-0.5)*0.3;
-    this.y += (Math.random()-0.5)*0.3;
-  }
-
-  draw(){
-    ctx.beginPath();
-    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
-    ctx.fillStyle="rgba(172,88,233,0.5)";
-    ctx.fill();
-  }
-}
-
-/* SNAKE */
-
-let snake = [];
-
-for(let i=0;i<25;i++){
-  snake.push({x: i*15, y: 100});
-}
-
-/* INTERAÇÃO */
-
-function interact(){
-  particlesArray.forEach(p=>{
-    snake.forEach(seg=>{
-      let dx = p.x - seg.x;
-      let dy = p.y - (canvas.height - snakeCanvas.height + seg.y);
-      let dist = Math.sqrt(dx*dx + dy*dy);
-
-      if(dist < 60){
-        let force = (60 - dist) / 60;
-        p.x += dx * force * 0.2;
-        p.y += dy * force * 0.2;
-      }
+  navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav?.classList.remove("open");
+      menuToggle?.setAttribute("aria-expanded", "false");
+      menuToggle?.setAttribute("aria-label", "Abrir menu");
     });
   });
-}
 
-/* INIT */
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+    if (progressBar) progressBar.style.width = Math.min(100, Math.max(0, ratio * 100)) + "%";
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
 
-function init(){
-  particlesArray=[];
-  for(let i=0;i<80;i++){
-    particlesArray.push(new Particle());
-  }
-}
-
-/* ANIMAÇÃO */
-
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  sctx.clearRect(0,0,snakeCanvas.width,snakeCanvas.height);
-
-  /* partículas */
-  particlesArray.forEach(p=>{
-    p.update();
-    p.draw();
-  });
-
-  /* snake */
-  snake.forEach((seg,i)=>{
-    let size = 10 - i*0.25;
-
-    sctx.beginPath();
-    sctx.arc(seg.x, seg.y, size, 0, Math.PI*2);
-
-    sctx.fillStyle="rgba(172,88,233,0.8)";
-    sctx.shadowBlur=20;
-    sctx.shadowColor="#AC58E9";
-    sctx.fill();
-  });
-
-  /* movimento snake */
-  for(let i=snake.length-1;i>0;i--){
-    snake[i].x = snake[i-1].x;
-    snake[i].y = snake[i-1].y;
+  const sections = [...document.querySelectorAll("main section[id]")];
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute("href") === "#" + entry.target.id;
+          link.classList.toggle("active", active);
+        });
+      });
+    }, { rootMargin: "-38% 0px -50% 0px", threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
   }
 
-  snake[0].x += 2;
-  snake[0].y = 100 + Math.sin(Date.now()*0.003)*25;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.gsap && window.ScrollTrigger && !reducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+    intro.from(".hero-eyebrow", { y: 14, opacity: 0, duration: .55 })
+      .from(".hero h1", { y: 28, opacity: 0, duration: .82 }, "-=.2")
+      .from(".hero-description", { y: 18, opacity: 0, duration: .65 }, "-=.4")
+      .from(".hero-actions .button", { y: 12, opacity: 0, stagger: .1, duration: .5 }, "-=.32")
+      .from(".portrait-frame", { y: 24, opacity: 0, duration: .9 }, "-=.72")
+      .from(".hero-footnote", { opacity: 0, duration: .45 }, "-=.35");
 
-  if(snake[0].x > snakeCanvas.width + 100){
-    snake.forEach((seg,i)=>{
-      seg.x = -i*15;
+    gsap.utils.toArray("[data-reveal]").forEach(element => {
+      gsap.from(element, {
+        y: 26,
+        opacity: 0,
+        duration: .72,
+        ease: "power2.out",
+        scrollTrigger: { trigger: element, start: "top 87%", once: true }
+      });
+    });
+
+    gsap.to(".portrait-frame", {
+      y: -10,
+      ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .8 }
     });
   }
-
-  /* interação */
-  interact();
-
-  requestAnimationFrame(animate);
-}
-
-/* START */
-
-init();
-animate();
-
-/* RESPONSIVO */
-
-window.addEventListener("resize", ()=>{
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  snakeCanvas.width = window.innerWidth;
-});
+})();

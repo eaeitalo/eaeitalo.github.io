@@ -1,97 +1,263 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Italo Henrique — Backend Developer</title>
-
-  <!-- Fonte -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <!-- CSS -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="Portfólio de Italo Henrique — Desenvolvedor back-end com foco em Java, Spring Boot e APIs REST.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Italo Henrique — Desenvolvedor Back-end">
+  <meta property="og:description" content="Projetos, tecnologias e experiências em desenvolvimento de software.">
+  <meta property="og:image" content="https://eaeitalo.github.io/portfolioih/assets/italo-portrait.webp">
+  <title>Italo Henrique — Desenvolvedor Back-end</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script src="./script.js" defer></script>
+  <script type="module" src="./scene.js"></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-  <!-- PARTICLES -->
-  <canvas id="particles"></canvas>
-
-  <!-- 🐍 SNAKE (ADICIONADO) -->
-  <canvas id="snake"></canvas>
-
-  <!-- BACKGROUND -->
-  <div class="background"></div>
-
-  <!-- HEADER -->
-  <header>
-    <h1>Italo Henrique — Backend Developer</h1>
-    <button class="toggle" onclick="toggleTheme()">Modo</button>
+  <header class="site-header" id="topo">
+    <a class="brand" href="#topo" aria-label="Italo Henrique, início">
+      <span class="brand-mark">IH</span>
+      <span class="brand-name">ITALO HENRIQUE<span class="brand-period">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a class="nav-contact" href="#contato">Contato <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2.1M12 19.9V22M4.93 4.93l1.48 1.48m11.18 11.18 1.48 1.48M2 12h2.1m15.8 0H22M4.93 19.07l1.48-1.48M17.59 6.41l1.48-1.48"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.3A8.7 8.7 0 0 1 8.7 3.6 8.8 8.8 0 1 0 20.4 15.3Z"/></svg>
+      </button>
+    </nav>
   </header>
 
-  <main>
+  <main id="conteudo">
+    <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> DESENVOLVEDOR BACK-END <span class="eyebrow-separator">/</span> FORTALEZA, BR</p>
+        <h1 id="hero-title">O que sustenta uma boa experiência <span>começa por trás da tela.</span></h1>
+        <p class="hero-description">Sou Italo Henrique. Desenvolvedor back-end com foco em Java e Spring Boot. Gosto de entender o problema, estruturar a solução e fazer a aplicação funcionar de ponta a ponta.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projetos">Ver projetos <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-footnote">
+          <span>JAVA · SPRING BOOT · REST APIs</span>
+          <span class="availability"><i></i> Aberto a oportunidades</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Retrato de Italo Henrique">
+        <div class="scene-frame" aria-hidden="true">
+          <canvas id="architecture-scene"></canvas>
+          <span class="scene-caption">SYSTEMS / CONNECTIONS</span>
+        </div>
+        <figure class="portrait-frame">
+          <img src="./assets/italo-portrait.webp" alt="Retrato de Italo Henrique" width="420" height="420" fetchpriority="high">
+          <figcaption><span>ITALO HENRIQUE</span><span>BACK-END DEVELOPER</span></figcaption>
+        </figure>
+        <div class="hero-index" aria-hidden="true"><span>01</span><span>—</span><span>PORTFOLIO</span></div>
+      </div>
+      <a class="scroll-cue" href="#sobre" aria-label="Rolar para a seção Sobre"><span></span> ROLE PARA EXPLORAR</a>
+    </section>
 
-    <!-- SOBRE -->
-    <section class="fade-in">
-      <div class="profile">
-        <img src="./profile.jpg" alt="Foto de Italo">
+    <section class="about section-shell section-space" id="sobre" aria-labelledby="about-title">
+      <div class="section-kicker" data-reveal><span>01</span><span class="kicker-line"></span><span>SOBRE MIM</span></div>
+      <div class="about-layout">
+        <div class="about-main" data-reveal>
+          <h2 class="section-title" id="about-title">Gosto de entender <span>como as coisas funcionam.</span></h2>
+          <div class="about-text">
+            <p>Meu foco é o desenvolvimento back-end, principalmente com Java e Spring Boot. Tenho interesse em APIs, regras de negócio, persistência de dados e na forma como diferentes partes de um sistema se conectam.</p>
+            <p>Também tenho familiaridade com tecnologias de front-end. Isso me ajuda a enxergar o produto além da API e a conversar melhor com as diferentes camadas de uma aplicação.</p>
+            <p>Antes de concentrar minha trajetória em desenvolvimento, trabalhei com design gráfico e identidade visual. Essa experiência continua influenciando meu cuidado com organização, clareza e apresentação.</p>
+          </div>
+          <a class="text-link" href="https://github.com/eaeitalo" target="_blank" rel="noreferrer">Um pouco do que venho construindo <span aria-hidden="true">↗</span></a>
+        </div>
+        <aside class="about-aside" data-reveal>
+          <div class="character-card">
+            <div class="character-card-top"><span>PERSONAL SIDE</span><span>IH / 01</span></div>
+            <img src="./assets/italo-character.webp" alt="Caricatura 3D de Italo Henrique" loading="lazy" width="420" height="564">
+            <div class="character-card-bottom"><span>Curiosidade também faz parte do processo.</span><span class="character-mark">IH.</span></div>
+          </div>
+          <p class="aside-note">Fora do código: jiu-jitsu, histórias e projetos que começam como uma ideia.</p>
+        </aside>
+      </div>
+    </section>
 
+    <section class="projects section-shell section-space" id="projetos" aria-labelledby="projects-title">
+      <div class="section-kicker" data-reveal><span>02</span><span class="kicker-line"></span><span>TRABALHOS SELECIONADOS</span></div>
+      <div class="section-heading-row" data-reveal>
         <div>
-          <h2>Sobre</h2>
-          <p>
-            Desenvolvedor Backend Java com experiência em Spring Boot,
-            APIs REST, AWS e arquitetura limpa. Focado na construção de sistemas
-            escaláveis, seguros e bem estruturados.
-          </p>
+          <h2 class="section-title" id="projects-title">Projetos que <span>saíram do papel.</span></h2>
+          <p class="section-intro">Alguns projetos em que pude aplicar conceitos, resolver problemas e aprender construindo.</p>
+        </div>
+        <a class="text-link heading-link" href="https://github.com/eaeitalo?tab=repositories" target="_blank" rel="noreferrer">Ver todos no GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <article class="project-feature" data-reveal>
+        <div class="feature-copy">
+          <div class="project-meta"><span>PROJETO EM DESENVOLVIMENTO</span><span>PLATAFORMA / ESPORTS</span></div>
+          <h3>CERTAMEN</h3>
+          <p class="feature-lead">Uma plataforma para organizar competições e aproximar jogadores, equipes, comunidades e organizadores.</p>
+          <p class="feature-detail">Projeto autoral em que trabalho na construção de um ecossistema para torneios de e-sports, com experiências e páginas dedicadas a diferentes jogos competitivos.</p>
+          <div class="tag-list"><span>Next.js</span><span>TypeScript</span><span>React</span><span>Java</span><span>Spring Boot</span></div>
+          <div class="project-links">
+            <a class="button button-primary button-small" href="https://github.com/eaeitalo/certamenv1" target="_blank" rel="noreferrer">Ver repositório <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="certamen-art" aria-label="Ilustração conceitual de uma chave de torneio">
+          <div class="art-topline"><span>CERTAMEN / COMPETITION HUB</span><span>LIVE STRUCTURE</span></div>
+          <div class="art-title">TOURNAMENT<br><strong>BRACKET</strong></div>
+          <div class="bracket-lines" aria-hidden="true">
+            <span class="bracket-line line-one"></span><span class="bracket-line line-two"></span><span class="bracket-line line-three"></span><span class="bracket-line line-four"></span>
+            <span class="bracket-node node-a"></span><span class="bracket-node node-b"></span><span class="bracket-node node-c"></span><span class="bracket-node node-d"></span><span class="bracket-node node-e"></span>
+          </div>
+          <div class="art-bottom"><span>PLAY / COMPETE / CONNECT</span><span>CM-001</span></div>
+        </div>
+      </article>
+      <div class="project-grid">
+        <article class="project-card project-card-wide" data-reveal>
+          <div class="project-card-head"><span>API / SOCIAL PLATFORM</span><span>JAVA</span></div>
+          <h3>Social Media API</h3>
+          <p>API REST para uma rede social, com gerenciamento de usuários, publicações, interações, feed e notificações assíncronas.</p>
+          <div class="tag-list"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>RabbitMQ</span></div>
+          <a class="text-link" href="https://github.com/eaeitalo/social-media-api" target="_blank" rel="noreferrer">Ver projeto <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card" data-reveal>
+          <div class="project-card-head"><span>ASYNC PROCESSING</span><span>JAVA</span></div>
+          <h3>OrderFlow</h3>
+          <p>API de processamento de pedidos com persistência e envio de mensagens para uma fila AWS SQS.</p>
+          <div class="tag-list"><span>Spring Boot</span><span>AWS SQS</span><span>H2</span></div>
+          <a class="text-link" href="https://github.com/eaeitalo/OrderFlow" target="_blank" rel="noreferrer">Ver projeto <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card" data-reveal>
+          <div class="project-card-head"><span>BUSINESS RULES</span><span>JAVA</span></div>
+          <h3>Appointment Scheduler</h3>
+          <p>API de agendamento com operações CRUD e validação para evitar conflitos de horários.</p>
+          <div class="tag-list"><span>Spring Boot</span><span>JPA</span><span>H2</span></div>
+          <a class="text-link" href="https://github.com/eaeitalo/agendador-horarios" target="_blank" rel="noreferrer">Ver projeto <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <div class="project-archive" data-reveal>
+        <span>Também faz parte do caminho</span>
+        <a href="https://github.com/eaeitalo/ATM-Simulator" target="_blank" rel="noreferrer">ATM Simulator <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="stack section-shell section-space" id="tecnologias" aria-labelledby="stack-title">
+      <div class="section-kicker" data-reveal><span>03</span><span class="kicker-line"></span><span>FERRAMENTAS</span></div>
+      <div class="section-heading-row" data-reveal>
+        <div>
+          <h2 class="section-title" id="stack-title">Tecnologias que <span>uso no dia a dia.</span></h2>
+          <p class="section-intro">Meu foco está no back-end. As demais ferramentas complementam o trabalho e ampliam o que consigo construir.</p>
+        </div>
+      </div>
+      <div class="stack-layout">
+        <div class="stack-primary" data-reveal>
+          <p class="stack-label">FOCO PRINCIPAL / BACK-END</p>
+          <div class="primary-tech">
+            <div class="primary-tech-main"><img src="./icons/java.svg" alt="" loading="lazy"><div><strong>Java</strong><span>Linguagem principal</span></div></div>
+            <div class="primary-tech-main"><img src="./icons/spring.svg" alt="" loading="lazy"><div><strong>Spring Boot</strong><span>Desenvolvimento de APIs</span></div></div>
+          </div>
+          <div class="stack-secondary-tags"><span>Python</span><span>REST APIs</span><span>Hibernate / JPA</span><span>Maven</span></div>
+        </div>
+        <div class="stack-groups" data-reveal>
+          <div class="stack-group">
+            <h3>Dados e mensageria</h3>
+            <div class="tech-list">
+              <span><img src="./icons/postgresql.svg" alt="" loading="lazy"> PostgreSQL</span>
+              <span><img src="./icons/mongodb.svg" alt="" loading="lazy"> MongoDB</span>
+              <span class="text-tech">RabbitMQ</span>
+              <span class="text-tech">AWS SQS</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <h3>Front-end complementar</h3>
+            <div class="tech-list tech-text-list">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <h3>Ferramentas</h3>
+            <div class="tech-list">
+              <span><img src="./icons/git.svg" alt="" loading="lazy"> Git</span>
+              <span><img src="./icons/docker.svg" alt="" loading="lazy"> Docker</span>
+              <span><img src="./icons/intellij.svg" alt="" loading="lazy"> IntelliJ IDEA</span>
+              <span><img src="./icons/vscode.svg" alt="" loading="lazy"> VS Code</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TECNOLOGIAS -->
-    <section class="fade-in">
-      <h2>Tecnologias</h2>
-
-      <div class="tech-icons">
-        <img src="./icons/java.svg" alt="Java">
-        <img src="./icons/python.svg" alt="Python">
-        <img src="./icons/javascript.svg" alt="JavaScript">
-        <img src="./icons/postgresql.svg" alt="PostgreSQL">
-        <img src="./icons/mongodb.svg" alt="MongoDB">
-        <img src="./icons/git.svg" alt="Git">
-        <img src="./icons/intellij.svg" alt="IntelliJ">
-        <img src="./icons/vscode.svg" alt="VSCode">
-        <img src="./icons/spring.svg" alt="Spring">
-        <img src="./icons/docker.svg" alt="Docker">
+    <section class="experience section-shell section-space" id="trajetoria" aria-labelledby="experience-title">
+      <div class="section-kicker" data-reveal><span>04</span><span class="kicker-line"></span><span>TRAJETÓRIA</span></div>
+      <div class="experience-layout">
+        <div class="experience-heading" data-reveal>
+          <h2 class="section-title" id="experience-title">Um caminho feito <span>de prática.</span></h2>
+          <p class="section-intro">Experiências profissionais e projetos que ajudaram a construir minha forma de trabalhar.</p>
+        </div>
+        <div class="timeline" data-reveal>
+          <article class="timeline-item">
+            <span class="timeline-date">OUT 2026 — ATUAL</span>
+            <div><h3>Founder & Developer</h3><p class="timeline-company">CERTAMEN · Projeto autoral</p><p>Desenvolvimento de uma plataforma para gerenciamento de competições de e-sports, conectando produto, interface e funcionalidades de back-end.</p></div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-date">DEZ 2024 — ABR 2026</span>
+            <div><h3>Desenvolvedor Freelancer</h3><p class="timeline-company">Atuação independente</p><p>Desenvolvimento de aplicações e projetos próprios, com foco em Java, Spring Boot e construção de APIs.</p></div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-date">ABR 2019 — SET 2023</span>
+            <div><h3>Designer Gráfico</h3><p class="timeline-company">Robin Design · Freelancer</p><p>Criação de identidades visuais e materiais gráficos, com atenção especial ao universo esportivo.</p></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- LINKS -->
-    <section class="fade-in">
-      <h2>Links</h2>
-
-      <div class="links">
-        <a href="https://github.com/eaeitalo" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/in/eaeitalo" target="_blank">LinkedIn</a>
-        <a href="https://instagram.com/eaeitalo" target="_blank">Instagram</a>
-        <a href="mailto:italohenri.dev@gmail.com">Email</a>
+    <section class="contact section-shell section-space" id="contato" aria-labelledby="contact-title">
+      <div class="contact-panel" data-reveal>
+        <div class="section-kicker"><span>05</span><span class="kicker-line"></span><span>CONTATO</span></div>
+        <div class="contact-content">
+          <div>
+            <p class="contact-overline">TEM UM PROJETO OU UMA OPORTUNIDADE?</p>
+            <h2 class="section-title" id="contact-title">Vamos conversar <span>sobre o próximo desafio.</span></h2>
+          </div>
+          <a class="contact-email" href="mailto:italohenri.dev@gmail.com">italohenri.dev@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/eaeitalo" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://linkedin.com/in/eaeitalo" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://eaeitalo.github.io/portfolioih/" target="_blank" rel="noreferrer">Este portfólio <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
-
-    <!-- PROJETOS -->
-    <section class="fade-in">
-      <h2>Projetos</h2>
-      <div id="projects"></div>
-    </section>
-
   </main>
 
-  <footer>
-    Feito com ☕ e JavaScript puro
+  <footer class="site-footer section-shell">
+    <a class="footer-brand" href="#topo">IH<span>.</span></a>
+    <p>Feito por Italo Henrique.</p>
+    <a href="#topo" class="back-top">Voltar ao topo ↑</a>
+    <span class="footer-year">© <span id="current-year">2026</span></span>
   </footer>
-
-  <!-- SCRIPT -->
-  <script src="./script.js"></script>
-
 </body>
 </html>
