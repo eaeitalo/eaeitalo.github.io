@@ -6,27 +6,31 @@
   const progressBar = document.getElementById("scroll-progress-bar");
   const year = document.getElementById("current-year");
   const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Dark is the default. Light mode is only enabled after an explicit user choice.
-  try {
-    if (localStorage.getItem("portfolio-theme") === "light") body.classList.add("light-theme");
-  } catch (_) {}
-
-  const syncThemeLabel = () => {
-    const isLight = body.classList.contains("light-theme");
-    themeToggle?.setAttribute("aria-label", isLight ? "Ativar tema escuro" : "Ativar tema claro");
-  };
-  syncThemeLabel();
 
   if (year) year.textContent = new Date().getFullYear();
 
+  // Dark mode is the default. The light theme is an explicit visitor choice.
+  try {
+    if (localStorage.getItem("portfolio-theme") === "light") {
+      body.classList.add("light-theme");
+    }
+  } catch (_) {
+    // Browsers with storage disabled simply keep the dark default.
+  }
+  const updateThemeLabel = () => {
+    const isLight = body.classList.contains("light-theme");
+    themeToggle?.setAttribute("aria-label", isLight ? "Ativar tema escuro" : "Ativar tema claro");
+    themeToggle?.setAttribute("aria-pressed", String(isLight));
+  };
+  updateThemeLabel();
   themeToggle?.addEventListener("click", () => {
     body.classList.toggle("light-theme");
     try {
       localStorage.setItem("portfolio-theme", body.classList.contains("light-theme") ? "light" : "dark");
-    } catch (_) {}
-    syncThemeLabel();
+    } catch (_) {
+      // Theme switching remains functional even without local storage.
+    }
+    updateThemeLabel();
   });
 
   menuToggle?.addEventListener("click", () => {
@@ -47,7 +51,7 @@
   const updateProgress = () => {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
-    if (progressBar) progressBar.style.width = Math.min(100, Math.max(0, ratio * 100)) + "%";
+    if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, ratio * 100))}%`;
   };
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
@@ -58,49 +62,63 @@
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         navLinks.forEach(link => {
-          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          const active = link.getAttribute("href") === `#${entry.target.id}`;
+          link.classList.toggle("active", active);
         });
       });
     }, { rootMargin: "-38% 0px -50% 0px", threshold: 0 });
     sections.forEach(section => sectionObserver.observe(section));
   }
 
-  if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.gsap && window.ScrollTrigger && !reducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
-
     const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-    intro.from(".hero-eyebrow", { y: 12, opacity: 0, duration: .55 })
-      .from(".hero h1", { y: 24, opacity: 0, duration: .82 }, "-=.22")
-      .from(".hero-description", { y: 16, opacity: 0, duration: .68 }, "-=.42")
-      .from(".hero-actions .button", { y: 10, opacity: 0, stagger: .09, duration: .5 }, "-=.34")
-      .from(".portrait-frame", { y: 18, opacity: 0, duration: .85 }, "-=.72")
-      .from(".hero-footnote", { opacity: 0, duration: .45 }, "-=.38");
+    intro.from(".hero-eyebrow", { y: 14, opacity: 0, duration: .55 })
+      .from(".hero h1", { y: 28, opacity: 0, duration: .82 }, "-=.2")
+      .from(".hero-description", { y: 18, opacity: 0, duration: .65 }, "-=.4")
+      .from(".hero-actions .button", { y: 12, opacity: 0, stagger: .1, duration: .5 }, "-=.32")
+      .from(".hero-character", { y: 18, opacity: 0, duration: .85 }, "-=.72")
+      .from(".hero-footnote", { opacity: 0, duration: .45 }, "-=.35");
 
-    gsap.utils.toArray("[data-reveal]").forEach(element => {
+    gsap.utils.toArray("[data-reveal]:not(.project-card)").forEach((element, index) => {
       gsap.from(element, {
         y: 22,
-        opacity: 0,
-        duration: .82,
+        autoAlpha: 0,
+        duration: .78,
         ease: "power2.out",
+        clearProps: "transform",
         scrollTrigger: { trigger: element, start: "top 88%", once: true }
       });
     });
 
-    gsap.utils.toArray(".project-card").forEach((card, index) => {
-      gsap.from(card, {
-        y: 18,
-        opacity: 0,
-        duration: .7,
-        delay: (index % 2) * .07,
-        ease: "power2.out",
-        scrollTrigger: { trigger: card, start: "top 90%", once: true }
+    // Keep project cards and skill groups in a calm, readable sequence.
+    [".project-card", ".stack-group", ".timeline-item"].forEach(selector => {
+      gsap.utils.toArray(selector).forEach(element => {
+        gsap.from(element, {
+          y: 18,
+          autoAlpha: 0,
+          duration: .68,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: { trigger: element, start: "top 88%", once: true }
+        });
       });
     });
 
-    gsap.to(".portrait-frame", {
-      y: -8,
+    gsap.to(".scene-frame", {
+      y: 14,
       ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .9 }
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.4 }
     });
+    gsap.to(".hero-character", {
+      y: -5,
+      duration: 3.8,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+  } else {
+    document.querySelectorAll("[data-reveal]").forEach(el => { el.style.opacity = "1"; el.style.visibility = "visible"; el.style.transform = "none"; });
   }
 })();

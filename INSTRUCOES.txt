@@ -1,0 +1,21 @@
+ATUALIZACAO DO PORTFOLIO — ITALO HENRIQUE
+
+Abra esta pasta no VS Code. Para visualizar, clique com o botão direito em index.html e escolha "Open with Live Server".
+
+O tema escuro é o padrão. O botão no cabeçalho alterna para o tema claro, e a escolha fica salva no navegador.
+
+A fotografia usada no About é um PNG com transparência gradual nas bordas e enquadramento centralizado. A caricatura de rosto aparece na aba e no cabeçalho. A caricatura de corpo inteiro foi ampliada no hero com um batsinal discreto ao fundo.
+
+Os ícones das tecnologias são monocromáticos: brancos no tema escuro e pretos no tema claro. Eles são carregados pelo CDN do Simple Icons.
+
+O botão do CERTAMEN abre a plataforma: https://certamen-three.vercel.app
+O repositório privado não é exposto pelo portfólio.
+
+Não há numeração 01/02/03 nas seções.
+
+
+Atualização v6:
+- Ícones que falhavam agora são SVGs locais em /icons e acompanham o tema claro/escuro via CSS.
+- A caricatura foi recortada para reduzir transparência lateral e aparece maior no hero.
+- O Bat-sinal usa um WebP transparente com projeção atmosférica azul e feixe de luz diagonal, inspirado na referência enviada.
+- O painel do CERTAMEN não possui mais divisória vertical entre texto e arte.

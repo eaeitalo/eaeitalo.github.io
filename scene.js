@@ -19,16 +19,16 @@ if (canvas && host && !reducedMotion) {
 
     const coreGeometry = new THREE.IcosahedronGeometry(1.25, 1);
     const coreMaterial = new THREE.MeshBasicMaterial({
-      color: 0x244b70,
+      color: 0x1c3550,
       wireframe: true,
       transparent: true,
-      opacity: 0.28
+      opacity: 0.20
     });
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
     structure.add(core);
 
     const points = [];
-    const count = 18;
+    const count = 16;
     const radius = 1.42;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < count; i++) {
@@ -40,10 +40,10 @@ if (canvas && host && !reducedMotion) {
 
     const nodeGeometry = new THREE.BufferGeometry().setFromPoints(points);
     const nodeMaterial = new THREE.PointsMaterial({
-      color: 0x8dbef2,
-      size: 0.055,
+      color: 0x6f9bc7,
+      size: 0.038,
       transparent: true,
-      opacity: 0.66,
+      opacity: 0.48,
       sizeAttenuation: true
     });
     structure.add(new THREE.Points(nodeGeometry, nodeMaterial));
@@ -51,18 +51,18 @@ if (canvas && host && !reducedMotion) {
     const linePositions = [];
     points.forEach((point, index) => {
       points.slice(index + 1).forEach(other => {
-        if (point.distanceTo(other) < 1.15) {
+        if (point.distanceTo(other) < 1.22) {
           linePositions.push(point.x, point.y, point.z, other.x, other.y, other.z);
         }
       });
     });
     const lineGeometry = new THREE.BufferGeometry();
     lineGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
-    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x315779, transparent: true, opacity: 0.13 });
+    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x28435f, transparent: true, opacity: 0.11 });
     structure.add(new THREE.LineSegments(lineGeometry, lineMaterial));
 
     const anchorGeometry = new THREE.SphereGeometry(0.075, 12, 12);
-    const anchorMaterial = new THREE.MeshBasicMaterial({ color: 0x8dbef2 });
+    const anchorMaterial = new THREE.MeshBasicMaterial({ color: 0x6f9bc7 });
     const anchor = new THREE.Mesh(anchorGeometry, anchorMaterial);
     anchor.position.set(0, 0, 0);
     structure.add(anchor);
@@ -71,8 +71,8 @@ if (canvas && host && !reducedMotion) {
     const pointer = { x: 0, y: 0 };
     host.addEventListener("pointermove", event => {
       const rect = host.getBoundingClientRect();
-      pointer.x = ((event.clientX - rect.left) / rect.width - 0.5) * 0.24;
-      pointer.y = ((event.clientY - rect.top) / rect.height - 0.5) * 0.18;
+      pointer.x = ((event.clientX - rect.left) / rect.width - 0.5) * 0.16;
+      pointer.y = ((event.clientY - rect.top) / rect.height - 0.5) * 0.12;
     }, { passive: true });
     host.addEventListener("pointerleave", () => { pointer.x = 0; pointer.y = 0; }, { passive: true });
 
@@ -96,7 +96,7 @@ if (canvas && host && !reducedMotion) {
       target.x += (pointer.y - target.x) * 0.035;
       target.y += (pointer.x - target.y) * 0.035;
       structure.rotation.x += (target.x - structure.rotation.x) * 0.025;
-      structure.rotation.y += delta * 0.075 + (target.y - (structure.rotation.y % (Math.PI * 2))) * 0.006;
+      structure.rotation.y += delta * 0.045 + (target.y - (structure.rotation.y % (Math.PI * 2))) * 0.006;
       core.rotation.z -= delta * 0.025;
       renderer.render(scene, camera);
     };
